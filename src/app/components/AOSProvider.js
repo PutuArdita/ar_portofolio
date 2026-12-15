@@ -9,7 +9,7 @@ export default function AOSProvider() {
   useEffect(() => {
     AOS.init({
       duration: 800,
-      once: true,
+      once: false,
       offset: 100,
     });
   }, []);

@@ -4,7 +4,9 @@ import { useState } from "react";
 
 const experiences = [
   {
-    year: "2025-2026",
+    startDate: "2025-12",
+    endDate: "2026-06",
+
     title: "Magang Pranata Komputer (Maganghub Kemnaker)",
     company: "Balai Pemberdayaan Industri Fesyen dan Kriya (BPIFK)",
     description: [
@@ -17,7 +19,9 @@ const experiences = [
     ],
   },
   {
-    year: "2024",
+    startDate: "2024-02",
+    endDate: "2024-05",
+
     title: "Magang DISKOMINFO",
     company: "Dinas Komunikasi dan Informatika Kabupaten Badung",
     description: [
@@ -29,6 +33,15 @@ const experiences = [
     ],
   },
 ];
+
+function formatExperienceDate(value) {
+  const [year, month] = value.split("-");
+
+  return new Intl.DateTimeFormat("id-ID", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date(Number(year), Number(month) - 1, 1));
+}
 
 export default function Experience() {
   const [expandedExperience, setExpandedExperience] = useState(null);
@@ -74,7 +87,8 @@ export default function Experience() {
                   data-aos={index % 2 === 0 ? "fade-left" : "fade-right"}
                 >
                   <p className="text-sm text-neutral-500 mb-2 dark:text-neutral-400">
-                    {experience.year}
+                    {formatExperienceDate(experience.startDate)} -{" "}
+                    {formatExperienceDate(experience.endDate)}
                   </p>
 
                   <h3 className="text-xl font-semibold text-neutral-900 mb-1 dark:text-white">
