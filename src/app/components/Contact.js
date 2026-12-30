@@ -6,6 +6,7 @@ import { Mail, Phone, MapPin, Send } from "lucide-react";
 
 import { SiGithub, SiInstagram } from "@icons-pack/react-simple-icons";
 import { FaLinkedin } from "react-icons/fa";
+import { useLanguage } from "@/context/LanguageContext"; //language
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -14,8 +15,9 @@ export default function Contact() {
     message: "",
   });
 
+  const { t } = useLanguage(); //language
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -38,17 +40,17 @@ export default function Contact() {
     const newErrors = {};
 
     if (!formData.name.trim()) {
-      newErrors.name = "Name is required.";
+      newErrors.name = t.contact.form.errors.nameRequired;
     }
 
     if (!formData.email.trim()) {
       newErrors.email = "Email is required.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Mohon Masukkan Email yang Valid!!";
+      newErrors.email = t.contact.form.errors.emailRequired;
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = "Message is required.";
+      newErrors.message = t.contact.form.errors.messageRequired;
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -78,10 +80,13 @@ export default function Contact() {
       const result = await response.json();
 
       if (!result.success) {
-        throw new Error(result.message || "Gagal Mengirim Pesan!");
+        throw new Error(result.message || t.contact.form.status.sendFailed);
       }
 
-      setStatus("Pesan Berhasil Dikirim!!");
+      setStatus({
+        type: "success",
+        text: t.contact.form.status.success,
+      });
 
       setFormData({
         name: "",
@@ -90,7 +95,10 @@ export default function Contact() {
       });
     } catch (error) {
       console.error(error);
-      setStatus(error.message || "Something went wrong.");
+      setStatus({
+        type: "error",
+        text: error.message || t.contact.form.status.unknownError,
+      });
     } finally {
       setIsLoading(false);
     }
@@ -102,15 +110,14 @@ export default function Contact() {
         <div className="grid md:grid-cols-2 overflow-hidden rounded-2xl shadow-xl">
           {/* LEFT */}
           <div className="bg-neutral-900 text-white p-8 md:p-12 dark:bg-neutral-800">
-            <p className="text-sm font-medium mb-3">KONTAK</p>
+            <p className="text-sm font-medium mb-3">{t.contact.eyebrow}</p>
 
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">
-              Mari Terhubung
+              {t.contact.title}
             </h2>
 
             <p className="text-neutral-400 leading-7 max-w-md mb-10">
-              Saya selalu terbuka terkait masukan, berdiskusi mengenai project,
-              ide kreatif, maupun peluang untuk bekerja sama.
+              {t.contact.description}
             </p>
 
             {/* Contact Information */}
@@ -130,7 +137,7 @@ export default function Contact() {
                 <Phone size={22} className="mt-1 shrink-0" />
 
                 <div>
-                  <p className="font-medium">HP / WhatsApp</p>
+                  <p className="font-medium">{t.contact.info.phoneLabel}</p>
                   <p className="text-neutral-400 text-sm mt-1">
                     +62 877-6290-8293
                   </p>
@@ -141,7 +148,7 @@ export default function Contact() {
                 <MapPin size={22} className="mt-1 shrink-0" />
 
                 <div>
-                  <p className="font-medium">Lokasi</p>
+                  <p className="font-medium">{t.contact.info.locationLabel}</p>
                   <p className="text-neutral-400 text-sm mt-1">
                     Bongkasa, Abiansemal, Badung, Bali, Indonesia
                   </p>
@@ -179,7 +186,9 @@ export default function Contact() {
 
           {/* RIGHT */}
           <div className="bg-white text-neutral-900 p-8 md:p-12 dark:bg-neutral-800 dark:text-white">
-            <h3 className="text-2xl font-bold mb-8">Kirim Pesan</h3>
+            <h3 className="text-2xl font-bold mb-8">
+              {t.contact.form.heading}
+            </h3>
 
             <form className="space-y-6" onSubmit={handleSubmit} noValidate>
               <div>
@@ -187,13 +196,13 @@ export default function Contact() {
                   htmlFor="name"
                   className="block text-sm font-medium mb-2"
                 >
-                  Nama
+                  {t.contact.form.fields.name.label}
                 </label>
 
                 <input
                   id="name"
                   type="text"
-                  placeholder="Masukkan Nama"
+                  placeholder={t.contact.form.fields.name.placeholder}
                   className="w-full border border-neutral-300 rounded-lg px-4 py-3 outline-none focus:border-neutral-900 transition dark:border-neutral-600 dark:bg-neutral-900 dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-white"
                   name="name"
                   value={formData.name}
@@ -211,13 +220,13 @@ export default function Contact() {
                   htmlFor="email"
                   className="block text-sm font-medium mb-2"
                 >
-                  Email
+                  {t.contact.form.fields.email.label}
                 </label>
 
                 <input
                   id="email"
                   type="email"
-                  placeholder="your@email.com"
+                  placeholder={t.contact.form.fields.email.placeholder}
                   className="w-full border border-neutral-300 rounded-lg px-4 py-3 outline-none focus:border-neutral-900 transition dark:border-neutral-600 dark:bg-neutral-900 dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-white"
                   name="email"
                   value={formData.email}
@@ -235,13 +244,13 @@ export default function Contact() {
                   htmlFor="message"
                   className="block text-sm font-medium mb-2"
                 >
-                  Pesan
+                  {t.contact.form.fields.message.label}
                 </label>
 
                 <textarea
                   id="message"
                   rows="6"
-                  placeholder="Masukkan Pesan..."
+                  placeholder={t.contact.form.fields.message.placeholder}
                   className="w-full border border-neutral-300 rounded-lg px-4 py-3 outline-none focus:border-neutral-900 transition resize-none dark:border-neutral-600 dark:bg-neutral-900 dark:text-white dark:placeholder:text-neutral-500 dark:focus:border-white"
                   name="message"
                   value={formData.message}
@@ -261,18 +270,21 @@ export default function Contact() {
                   className="flex items-center gap-2 px-6 py-3 bg-neutral-900 text-white rounded-lg font-medium hover:bg-neutral-700 transition dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
                 >
                   <Send size={18} />
-                  {isLoading ? "Sending..." : "Kirim Pesan"}
+                  {isLoading
+                    ? t.contact.form.submit.loading
+                    : t.contact.form.submit.idle}
                 </button>
               </div>
+              {/* status */}
               {status && (
                 <p
                   className={`text-sm ${
-                    status.includes("success")
+                    status.type === "success"
                       ? "text-green-700 dark:text-green-400"
                       : "text-red-700 dark:text-red-400"
                   }`}
                 >
-                  {status}
+                  {status.text}
                 </p>
               )}
             </form>

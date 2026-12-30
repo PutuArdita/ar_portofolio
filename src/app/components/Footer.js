@@ -1,6 +1,9 @@
+"use client";
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext"; //language
 
 export default function Footer() {
+  const { t } = useLanguage(); //language
   return (
     <footer className="bg-neutral-900 text-white dark:bg-neutral-950">
       <div className="w-full max-w-6xl mx-auto px-6 py-12">
@@ -20,42 +23,42 @@ export default function Footer() {
               href="/#home"
               className="text-neutral-400 hover:text-white transition"
             >
-              Home
+              {t.footer.home}
             </Link>
 
             <Link
               href="/#about"
               className="text-neutral-400 hover:text-white transition"
             >
-              About
+              {t.footer.about}
             </Link>
 
             <Link
               href="/#skills"
               className="text-neutral-400 hover:text-white transition"
             >
-              Technology
+              {t.footer.skills}
             </Link>
 
             <Link
               href="/#projects"
               className="text-neutral-400 hover:text-white transition"
             >
-              Projects
+              {t.footer.projects}
             </Link>
 
             <Link
               href="/#experience"
               className="text-neutral-400 hover:text-white transition"
             >
-              Experience
+              {t.footer.experience}
             </Link>
 
             <Link
               href="/#contact"
               className="text-neutral-400 hover:text-white transition"
             >
-              Contact
+              {t.footer.contact}
             </Link>
           </div>
         </div>

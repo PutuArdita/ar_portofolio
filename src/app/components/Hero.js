@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react"; // for icon arrow right
 import { ReactTyped } from "react-typed"; // for typing effect
+import { useLanguage } from "@/context/LanguageContext"; //language
 
 export default function Hero() {
+  const { t } = useLanguage();
   return (
     <section
       id="home"
@@ -16,7 +18,7 @@ export default function Hero() {
           {/* LEFT CONTENT */}
           <div className="max-w-2xl" data-aos="fade-right">
             <p className="mb-3 text-base font-medium text-neutral-500 dark:text-neutral-400 md:text-lg">
-              Halo, Saya
+              {t.hero.greeting}
             </p>
 
             <h1 className="mb-3 text-5xl font-bold leading-tight tracking-tight text-neutral-900 dark:text-white sm:text-6xl lg:text-7xl">
@@ -28,7 +30,7 @@ export default function Hero() {
                 <ReactTyped
                   strings={[
                     "Junior Web Dev",
-                    "Junior Frontend Dev",
+                    "IT Enthusiast",
                     "UI/UX Enthusiast",
                   ]}
                   typeSpeed={80}
@@ -43,18 +45,23 @@ export default function Hero() {
             </h2>
 
             <p className="leading-relaxed mb-10 max-w-xl text-base text-neutral-500 dark:text-neutral-400 sm:text-lg sm:leading-8">
-              Saya memiliki ketertarikan dalam pengembangan website, mempelajari
-              teknologi serta terus meningkatkan kemampuan dalam pengembangan
-              website yang responsif, fungsional, dan user-friendly.
+              {t.hero.description}
             </p>
 
             {/* BUTTONS */}
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-6">
               <Link
                 href="/#contact"
                 className="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-6 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-x-2 hover:bg-neutral-700 hover:shadow-lg dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 sm:px-7 sm:py-4 sm:text-base"
               >
-                Let's Talk
+                {t.hero.contactButton}
+                <ArrowRight size={18} />
+              </Link>
+              <Link
+                href="#"
+                className="inline-flex items-center gap-2 py-3.5 text-sm font-medium text-neutral-700 underline decoration-neutral-400 underline-offset-4 transition-colors hover:text-neutral-950 hover:decoration-neutral-900 dark:text-neutral-300 dark:decoration-neutral-500 dark:hover:text-white dark:hover:decoration-white sm:py-4 sm:text-base"
+              >
+                {t.hero.cvButton}
                 <ArrowRight size={18} />
               </Link>
             </div>
@@ -91,7 +98,7 @@ export default function Hero() {
 
             {/* SKILL TAG - EXCEL */}
             <div className="absolute z-20 bottom-20 -right-10 rounded-full bg-white px-5 py-3 text-sm font-medium text-neutral-900 shadow-lg dark:bg-neutral-800 dark:text-white">
-              Microsoft Office
+              IT Enthusiast
             </div>
           </div>
         </div>

@@ -2,6 +2,8 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 // import Navbar from "./components/Navbar";
 import AOSProvider from "./components/AOSProvider";
+// language
+import { LanguageProvider } from "@/context/LanguageContext";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -15,15 +17,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html>
-      <>
-        <body className={poppins.className}>
-          <main className="pt-20">
-            <AOSProvider />
-            {children}
-          </main>
-        </body>
-      </>
+    <html lang="id">
+      <body className={poppins.className}>
+        <main className="pt-20">
+          <AOSProvider />
+          <LanguageProvider>{children}</LanguageProvider>
+        </main>
+      </body>
     </html>
   );
 }

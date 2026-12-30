@@ -3,48 +3,28 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Navbar({ name }) {
-  // state
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+
+  const { language, changeLanguage, t } = useLanguage();
+
   const menus = [
-    { name: "Home", id: "home", href: "/#home" },
-    { name: "About", id: "about", href: "/#about" },
-    { name: "Technology", id: "skills", href: "/#skills" },
-    { name: "Projects", id: "projects", href: "/#projects" },
-    { name: "Experience", id: "experience", href: "/#experience" },
-    { name: "Contact", id: "contact", href: "/#contact" },
+    { name: t.navbar.home, id: "home", href: "/#home" },
+    { name: t.navbar.about, id: "about", href: "/#about" },
+    { name: t.navbar.skills, id: "skills", href: "/#skills" },
+    { name: t.navbar.projects, id: "projects", href: "/#projects" },
+    { name: t.navbar.experience, id: "experience", href: "/#experience" },
+    { name: t.navbar.contact, id: "contact", href: "/#contact" },
   ];
-
-  //   useEffect(() => {
-  //     const sections = document.querySelectorAll("section[id]");
-  //     const updateActiveSection = () => {
-  //       const scrollPosition = window.scrollY + 96;
-  //       let currentSection = "home";
-
-  //       sections.forEach((section) => {
-  //         if (section.offsetTop <= scrollPosition) {
-  //           currentSection = section.id;
-  //         }
-  //       });
-
-  //       setActiveSection(currentSection);
-  //     };
-
-  //     updateActiveSection();
-  //     window.addEventListener("scroll", updateActiveSection, { passive: true });
-
-  //     return () => window.removeEventListener("scroll", updateActiveSection);
-  //   }, []);
 
   useEffect(() => {
     const sections = document.querySelectorAll("section[id]");
 
     const updateActiveSection = () => {
       let currentSection = "home";
-
-      // Titik acuan: 30% dari tinggi layar
       const triggerPoint = window.innerHeight * 0.3;
 
       sections.forEach((section) => {
@@ -55,8 +35,6 @@ export default function Navbar({ name }) {
         }
       });
 
-      // Jika sudah benar-benar sampai bawah halaman,
-      // Contact harus aktif
       const isAtBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 10;
@@ -78,6 +56,34 @@ export default function Navbar({ name }) {
       window.removeEventListener("scroll", updateActiveSection);
     };
   }, []);
+
+  const LanguageSwitch = () => (
+    <div className="flex items-center gap-2 text-sm font-medium">
+      <button
+        onClick={() => changeLanguage("id")}
+        className={`transition ${
+          language === "id"
+            ? "text-neutral-900 dark:text-white"
+            : "text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+        }`}
+      >
+        ID
+      </button>
+
+      <span className="text-neutral-300 dark:text-neutral-600">|</span>
+
+      <button
+        onClick={() => changeLanguage("en")}
+        className={`transition ${
+          language === "en"
+            ? "text-neutral-900 dark:text-white"
+            : "text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
+        }`}
+      >
+        EN
+      </button>
+    </div>
+  );
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 w-full max-w-full overflow-x-clip bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-700">
@@ -116,6 +122,8 @@ export default function Navbar({ name }) {
                 </Link>
               );
             })}
+
+            <LanguageSwitch />
             <ThemeToggle />
           </div>
 
@@ -177,6 +185,11 @@ export default function Navbar({ name }) {
                   </Link>
                 );
               })}
+
+              <div className="mt-4 px-2">
+                <LanguageSwitch />
+              </div>
+
               <div className="mt-4">
                 <ThemeToggle onToggle={() => setIsOpen(false)} />
               </div>
