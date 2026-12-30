@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
+import { useLanguage } from "@/context/LanguageContext"; //language
+// icons
 import {
   SiHtml5,
   SiCss,
@@ -66,16 +67,17 @@ export default function Skills() {
     return () => cancelAnimationFrame(animationFrame);
   }, []);
 
+  const { t } = useLanguage();
   return (
     <section id="skills" className=" scroll-mt-20 py-24">
       <div className="w-full max-w-6xl mx-auto px-6">
         <div className="mb-10" data-aos="fade-right">
           <p className="mb-3 font-medium text-neutral-500 dark:text-neutral-400">
-            Teknologi
+            {t.skills.title}
           </p>
 
           <h2 className="text-3xl font-bold tracking-tight text-neutral-900 dark:text-white md:text-4xl">
-            Beberapa Tools yang saya gunakan.
+            {t.skills.description}
           </h2>
         </div>
 

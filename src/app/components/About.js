@@ -1,5 +1,7 @@
+"use client";
 import Image from "next/image";
 import { Mail } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext"; //language
 
 import {
   SiGithub,
@@ -10,6 +12,7 @@ import {
 import { FaLinkedin } from "react-icons/fa";
 
 export default function About() {
+  const { t } = useLanguage();
   return (
     <section id="about" className=" scroll-mt-20 py-24">
       <div className="w-full max-w-6xl mx-auto px-6">
@@ -94,24 +97,19 @@ export default function About() {
           {/* Content */}
           <div data-aos="fade-left">
             <p className="mb-3 font-medium text-neutral-500 dark:text-neutral-400">
-              Tentang Saya
+              {t.about.title}
             </p>
 
             <h2 className="mb-6 text-3xl font-bold tracking-tight text-neutral-900 dark:text-white md:text-4xl">
-              Lulusan Sistem Informasi & IT Enthusiast.
+              {t.about.about}
             </h2>
 
             <p className="mb-5 leading-8 text-neutral-500 dark:text-neutral-400">
-              Saya adalah seorang yang tertarik pada pengembangan website,
-              khususnya frontend development. Saya senang dalam mempelajari hal
-              baru khususnya di bidang teknologi.
+              {t.about.description1}
             </p>
 
             <p className="leading-8 text-neutral-500 dark:text-neutral-400">
-              Saya merupakan lulusan Sistem Informasi ITB STIKOM Bali
-              (2021-2025), dimana fokus utama yang dipelajari yaitu bagaimana
-              proses bisnis dari sistem, manajemen IT, dan juga teknis
-              pengembangan sistem.
+              {t.about.description2}
             </p>
           </div>
         </div>
