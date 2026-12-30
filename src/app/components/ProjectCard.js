@@ -8,6 +8,7 @@ export default function ProjectCard({
   technologies,
   image,
   slug,
+  viewProjectLabel,
 }) {
   return (
     <article className="group overflow-hidden rounded-xl border border-neutral-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/10 dark:backdrop-blur-md dark:shadow-black/20">
@@ -46,7 +47,7 @@ export default function ProjectCard({
             href={`/projects/${slug}`}
             className="group/link inline-flex items-center gap-2 text-sm font-medium text-neutral-900 transition-all duration-300 hover:gap-3 dark:text-white"
           >
-            View Project
+            {viewProjectLabel}
             <ArrowUpRight
               size={17}
               className="transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
